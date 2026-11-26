@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample · The vault</title>
+    <link rel="stylesheet" href="/static/css/samples.css" />
+  </head>
+  <body class="sample">
+    <header>
+      <p class="stage">04 · VAULT</p>
+      <h1>Where data sleeps</h1>
+      <p class="lead">The vault keeps data after the request ends. Real apps use SQL or NoSQL databases.</p>
+    </header>
+
+    <section class="board">
+      <article class="card">
+        <h2>SQL</h2>
+        <p>Tables and rows — like linked spreadsheets (Postgres, MySQL).</p>
+      </article>
+      <article class="card">
+        <h2>NoSQL</h2>
+        <p>Flexible documents — like JSON folders (Mongo).</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Practice vault (memory demo)</h2>
+      <label>Note title <input id="title" value="My first saved note" /></label>
+      <div class="row">
+        <button id="save" type="button">Save</button>
+        <button id="list" type="button">Show all</button>
+      </div>
+      <pre id="out" class="out"></pre>
+    </section>
+
+    <p class="nav"><a href="/">← Back to Backend Lab</a></p>
+    <script>
+      const show = (r, j) => {
+        document.getElementById("out").textContent = `Status ${r.status}\n` + JSON.stringify(j, null, 2);
+      };
+      document.getElementById("save").onclick = async () => {
+        const r = await fetch("/api/sandbox/vault/notes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title: document.getElementById("title").value, body: "demo" }),
+        });
+        show(r, await r.json());
+      };
+      document.getElementById("list").onclick = async () => {
+        const r = await fetch("/api/sandbox/vault/notes");
+        show(r, await r.json());
+      };
+    </script>
+  </body>
+</html>

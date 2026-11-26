@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample · Docker lunchbox</title>
+    <link rel="stylesheet" href="/static/css/samples.css" />
+  </head>
+  <body class="sample">
+    <header>
+      <p class="stage">05 · HERO</p>
+      <h1>Docker = lunchbox</h1>
+      <p class="lead">Pack the app so it runs the same on your laptop and in the cloud.</p>
+    </header>
+
+    <pre class="codeblock">docker compose up --build
+# then open the local URL it prints</pre>
+
+    <section class="panel">
+      <h2>Health check (are you alive?)</h2>
+      <div class="row">
+        <button id="shallow" type="button">Quick check</button>
+        <button id="deep" type="button">Deeper check</button>
+      </div>
+      <pre id="out" class="out"></pre>
+    </section>
+
+    <p class="nav"><a href="/">← Back to Backend Lab</a></p>
+    <script>
+      const show = async (url) => {
+        const r = await fetch(url);
+        document.getElementById("out").textContent = JSON.stringify(await r.json(), null, 2);
+      };
+      document.getElementById("shallow").onclick = () => show("/api/sandbox/health");
+      document.getElementById("deep").onclick = () => show("/api/sandbox/health?deep=true");
+    </script>
+  </body>
+</html>

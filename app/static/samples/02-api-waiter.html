@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample · API Waiter</title>
+    <link rel="stylesheet" href="/static/css/samples.css" />
+  </head>
+  <body class="sample">
+    <header>
+      <p class="stage">02 · HTTP & APIs</p>
+      <h1>API = waiter</h1>
+      <p class="lead">You order. The waiter checks the order, talks to the kitchen, brings the plate (JSON).</p>
+    </header>
+
+    <section class="board three">
+      <article class="card">
+        <h2>1 · Menu</h2>
+        <p>The list of things you can ask for. See <a href="/api/docs" target="_blank">/api/docs</a>.</p>
+      </article>
+      <article class="card">
+        <h2>2 · Waiter</h2>
+        <p>FastAPI routes take the order and return the answer.</p>
+      </article>
+      <article class="card">
+        <h2>3 · Kitchen</h2>
+        <p>Rules + database work happen behind the waiter.</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Place a tiny order</h2>
+      <label>Dish name <input id="title" value="Margherita" /></label>
+      <button id="go" type="button">Call the waiter</button>
+      <pre id="out" class="out"></pre>
+    </section>
+
+    <p class="nav"><a href="/">← Back to Backend Lab</a></p>
+    <script>
+      document.getElementById("go").onclick = async () => {
+        const r = await fetch("/api/sandbox/api-waiter", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title: document.getElementById("title").value, body: "sample" }),
+        });
+        document.getElementById("out").textContent = JSON.stringify(await r.json(), null, 2);
+      };
+    </script>
+  </body>
+</html>

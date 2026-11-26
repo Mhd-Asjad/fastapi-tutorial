@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample · Go live safely</title>
+    <link rel="stylesheet" href="/static/css/samples.css" />
+  </head>
+  <body class="sample">
+    <header>
+      <p class="stage">05 · HERO</p>
+      <h1>Ship it safely</h1>
+      <p class="lead">Before the crown: protect traffic, secrets, login, and inputs.</p>
+    </header>
+
+    <ul class="checklist">
+      <li>Use HTTPS</li>
+      <li>Keep passwords out of code</li>
+      <li>Check who the user is</li>
+      <li>Validate what clients send</li>
+      <li>Watch health + logs</li>
+    </ul>
+
+    <section class="panel">
+      <h2>Full story: Zero → Hero</h2>
+      <button id="go" type="button">Play the trace</button>
+      <pre id="out" class="out"></pre>
+    </section>
+
+    <p class="nav"><a href="/">← Back to Backend Lab</a></p>
+    <script>
+      document.getElementById("go").onclick = async () => {
+        const r = await fetch("/api/sandbox/capstone", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title: "Hero launch", body: "easy path" }),
+        });
+        document.getElementById("out").textContent = JSON.stringify(await r.json(), null, 2);
+      };
+    </script>
+  </body>
+</html>

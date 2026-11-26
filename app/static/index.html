@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Backend Lab · Zero to Hero</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/course.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">BE</div>
+          <h1>Backend Lab</h1>
+          <span>Zero → Hero · Python server-side course</span>
+        </div>
+        <div class="mobile-toggles">
+          <button class="btn btn-sm" id="toggleSide" type="button">Modules</button>
+          <button class="btn btn-sm" id="toggleSandbox" type="button">Sandbox</button>
+        </div>
+        <div class="top-actions">
+          <span class="pill" id="healthPill">checking…</span>
+          <a class="btn btn-sm btn-ghost" href="/api/docs" target="_blank" rel="noopener">OpenAPI</a>
+          <button class="btn btn-sm" id="resetSandbox" type="button">Reset store</button>
+        </div>
+      </header>
+
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-label">Zero → Hero roadmap</div>
+        <div id="roadmapStrip" class="roadmap-strip"></div>
+        <div class="sidebar-label">Course modules</div>
+        <div id="moduleNav"></div>
+      </aside>
+
+      <main class="main" id="main">
+        <div class="lesson-empty" id="welcome">
+          <p class="eyebrow">BACKEND DEVELOPMENT</p>
+          <h2>From Zero to Hero</h2>
+          <p>
+            Learn backend step by step — like a story.
+            Who asks → how the message travels → the waiter (API) → the brain → the database → go live.
+          </p>
+          <p class="welcome-tip">Tip: each lesson has a short “In one sentence” summary, a live lab on the right, and an HTML sample page.</p>
+          <button class="btn btn-accent" id="startBtn" type="button">Start at ZERO</button>
+          <figure class="roadmap-poster">
+            <img src="/static/img/zero-to-hero.jpg" alt="Backend development from zero to hero roadmap" />
+          </figure>
+          <div class="hero-roadmap" id="welcomeRoadmap"></div>
+        </div>
+        <article id="lessonView" hidden></article>
+      </main>
+
+      <aside class="sandbox" id="sandboxPane">
+        <div class="sandbox-head">
+          <h2>Live sandbox</h2>
+          <p>Real FastAPI endpoints for each roadmap stage.</p>
+        </div>
+        <div class="sandbox-body" id="sandboxBody">
+          <div class="sandbox-empty">
+            Open a lesson with a sandbox badge — or open its HTML sample page.
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/static/js/course.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+services:
+  course:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=docker
+    volumes:
+      # Live-reload style mount for local teaching demos
+      - ./app:/app/app
+    command: >
+      uvicorn app.main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
+
+  # Example sidecar students wire in later modules
+  # postgres:
+  #   image: postgres:16-alpine
+  #   environment:
+  #     POSTGRES_USER: course
+  #     POSTGRES_PASSWORD: course
+  #     POSTGRES_DB: course
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+
+# volumes:
+#   pgdata:

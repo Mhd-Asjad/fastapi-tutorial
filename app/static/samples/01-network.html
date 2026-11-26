@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample · How the ask travels</title>
+    <link rel="stylesheet" href="/static/css/samples.css" />
+  </head>
+  <body class="sample">
+    <header>
+      <p class="stage">01 · ZERO</p>
+      <h1>Name → Number → Door</h1>
+      <p class="lead">
+        DNS is a phone book. IP is the phone number. Port is the apartment door.
+      </p>
+    </header>
+
+    <ol class="steps">
+      <li><strong>Name</strong> — like <code>api.shop.com</code></li>
+      <li><strong>DNS</strong> — finds the IP number</li>
+      <li><strong>IP</strong> — example <code>48.29.2.23</code></li>
+      <li><strong>Port</strong> — door <code>443</code> or local <code>8001</code></li>
+      <li><strong>Message</strong> — HTTP request goes through</li>
+    </ol>
+
+    <section class="panel">
+      <h2>See the path story</h2>
+      <label>Host <input id="host" value="127.0.0.1" /></label>
+      <label>Port <input id="port" value="8001" /></label>
+      <button id="go" type="button">Show network path</button>
+      <pre id="out" class="out"></pre>
+    </section>
+
+    <p class="nav"><a href="/">← Back to Backend Lab</a></p>
+    <script>
+      document.getElementById("go").onclick = async () => {
+        const host = document.getElementById("host").value;
+        const port = document.getElementById("port").value;
+        const r = await fetch(
+          `/api/sandbox/network-trace?host=${encodeURIComponent(host)}&port=${encodeURIComponent(port)}`
+        );
+        document.getElementById("out").textContent = JSON.stringify(await r.json(), null, 2);
+      };
+    </script>
+  </body>
+</html>

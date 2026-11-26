@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample · Who are you?</title>
+    <link rel="stylesheet" href="/static/css/samples.css" />
+  </head>
+  <body class="sample">
+    <header>
+      <p class="stage">03 · ENGINE</p>
+      <h1>Is this user real?</h1>
+      <p class="lead">
+        Authentication = who are you?<br />
+        Authorization = are you allowed?
+      </p>
+    </header>
+
+    <section class="panel">
+      <label>
+        Pick a token
+        <select id="token">
+          <option value="student-token">student-token (student)</option>
+          <option value="admin-token">admin-token (admin)</option>
+          <option value="">no token</option>
+        </select>
+      </label>
+      <div class="row">
+        <button id="me" type="button">Check /auth/me</button>
+        <button id="admin" type="button">Check /auth/admin</button>
+      </div>
+      <p class="hint">Student can pass “me”. Only admin can pass “admin”.</p>
+      <pre id="out" class="out"></pre>
+    </section>
+
+    <p class="nav"><a href="/">← Back to Backend Lab</a></p>
+    <script>
+      const headers = () => {
+        const t = document.getElementById("token").value;
+        return t ? { Authorization: `Bearer ${t}` } : {};
+      };
+      const show = async (path) => {
+        const r = await fetch(path, { headers: headers() });
+        let body;
+        try { body = await r.json(); } catch { body = await r.text(); }
+        document.getElementById("out").textContent = `Status ${r.status}\n` + JSON.stringify(body, null, 2);
+      };
+      document.getElementById("me").onclick = () => show("/api/sandbox/auth/me");
+      document.getElementById("admin").onclick = () => show("/api/sandbox/auth/admin");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample · Schemas</title>
+    <link rel="stylesheet" href="/static/css/samples.css" />
+  </head>
+  <body class="sample">
+    <header>
+      <p class="stage">04 · VAULT</p>
+      <h1>Schema = form shape</h1>
+      <p class="lead">A schema says which fields exist and what type they are — like a paper form.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Send a shaped order</h2>
+      <textarea id="json">{
+  "sku": "KB-01",
+  "qty": 2,
+  "note": "gift wrap"
+}</textarea>
+      <button id="go" type="button">Check shape</button>
+      <p class="hint">Try changing qty to "two" (text) — the server should reject bad shapes.</p>
+      <pre id="out" class="out"></pre>
+    </section>
+
+    <p class="nav"><a href="/">← Back to Backend Lab</a></p>
+    <script>
+      document.getElementById("go").onclick = async () => {
+        let payload;
+        try { payload = JSON.parse(document.getElementById("json").value); }
+        catch (e) {
+          document.getElementById("out").textContent = String(e);
+          return;
+        }
+        const r = await fetch("/api/sandbox/schema-lab", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        document.getElementById("out").textContent =
+          `Status ${r.status}\n` + JSON.stringify(await r.json(), null, 2);
+      };
+    </script>
+  </body>
+</html>

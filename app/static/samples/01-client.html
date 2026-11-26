@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample · Who is the client?</title>
+    <link rel="stylesheet" href="/static/css/samples.css" />
+  </head>
+  <body class="sample">
+    <header>
+      <p class="stage">01 · ZERO</p>
+      <h1>Who starts the chat?</h1>
+      <p class="lead">
+        Easy idea: the <strong>client</strong> is whoever asks first — browser, phone app, or a terminal.
+      </p>
+    </header>
+
+    <section class="board">
+      <article class="card">
+        <h2>Browser</h2>
+        <p>You open a website. Your browser asks the server for data.</p>
+      </article>
+      <article class="card">
+        <h2>Phone app</h2>
+        <p>Same idea. The app asks. The server answers.</p>
+      </article>
+      <article class="card">
+        <h2>Not the database</h2>
+        <p>Clients should not open the database directly. That is unsafe.</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Try it (you are the client)</h2>
+      <p class="hint">Click the button. Your browser sends a request to this course server.</p>
+      <button id="go" type="button">Ask /health</button>
+      <pre id="out" class="out">// answer will show here</pre>
+    </section>
+
+    <p class="nav"><a href="/">← Back to Backend Lab</a></p>
+    <script>
+      document.getElementById("go").onclick = async () => {
+        const r = await fetch("/health");
+        document.getElementById("out").textContent = JSON.stringify(await r.json(), null, 2);
+      };
+    </script>
+  </body>
+</html>
